@@ -1,9 +1,10 @@
 // Republica el workflow "Verificar Matrícula" con el Code node desde recon/verify-codenode.js.
 import crypto from 'crypto';
 import fs from 'fs';
+import { requiredEnv } from './env.mjs';
 
 const N8N = 'https://n8n.fourgsolutions.com';
-const KEY = '***REDACTED***';
+const KEY = requiredEnv('N8N_API_KEY');
 const WF_ID = 'MK6MD7LNLs1soAy2';
 const id = () => crypto.randomUUID();
 const jsCode = fs.readFileSync('recon/verify-codenode.js', 'utf8');

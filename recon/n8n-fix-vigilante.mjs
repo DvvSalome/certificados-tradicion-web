@@ -14,17 +14,15 @@
 //   node recon/n8n-fix-vigilante.mjs            (aplica)
 //   node recon/n8n-fix-vigilante.mjs --dry      (solo muestra lo que haría)
 //
-// La llave del API y el secreto del puente se leen de recon/n8n-fix-verify.mjs y del workflow que
-// ya está publicado: este archivo no guarda secretos nuevos.
+// La llave del API se lee de N8N_API_KEY. El secreto del puente se reusa del workflow publicado.
 import crypto from 'crypto';
 import fs from 'fs';
+import { requiredEnv } from './env.mjs';
 
 const N8N = 'https://n8n.fourgsolutions.com';
 const WF_ID = 'ov2wvhH8Tym6U5kA';
 const DRY = process.argv.includes('--dry');
-const KEY = fs.readFileSync(new URL('./n8n-fix-verify.mjs', import.meta.url), 'utf8')
-  .match(/^const KEY = '([^']+)';$/m)?.[1];
-if (!KEY) throw new Error('no encontré la llave del API en recon/n8n-fix-verify.mjs');
+const KEY = requiredEnv('N8N_API_KEY');
 
 const api = (ruta, init = {}) =>
   fetch(`${N8N}/api/v1${ruta}`, { ...init, headers: { 'X-N8N-API-KEY': KEY, 'content-type': 'application/json', ...(init.headers || {}) } });

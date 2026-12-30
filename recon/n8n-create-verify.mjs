@@ -1,9 +1,10 @@
 // Crea + activa el workflow "Verificar Matrícula" en n8n: webhook → Browserless (consultar) → responde.
 import crypto from 'crypto';
+import { requiredEnv } from './env.mjs';
 
 const N8N = 'https://n8n.fourgsolutions.com';
-const KEY = '***REDACTED***';
-const BROWSERLESS = `http://browserless_browserless:3000/function?token=${process.env.BROWSERLESS_TOKEN}`;
+const KEY = requiredEnv('N8N_API_KEY');
+const BROWSERLESS = `http://browserless_browserless:3000/function?token=${requiredEnv('BROWSERLESS_TOKEN')}`;
 const id = () => crypto.randomUUID();
 const api = async (path, body, method = 'POST') => {
   const r = await fetch(`${N8N}/api/v1/${path}`, { method, headers: { 'X-N8N-API-KEY': KEY, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
@@ -47,7 +48,7 @@ const FN = `export default async function ({ page, context }) {
   return { data: { oficina, matricula, picked, disponible, estado: info.estado, direccion: info.direccion, circulo: info.circulo }, type: 'application/json' };
 }`;
 
-const blBody = JSON.stringify({ code: FN, context: { user: 'CC22521092', pass: 'Alex17', oficina: '={{ $json.oficina }}', matricula: '={{ $json.matricula }}' } });
+const blBody = JSON.stringify({ code: FN, context: { user: requiredEnv('SNR_USER'), pass: requiredEnv('SNR_PASS'), oficina: '={{ $json.oficina }}', matricula: '={{ $json.matricula }}' } });
 // El context con expresiones n8n debe ir como jsonBody con expresiones; lo armamos en un Code node.
 
 const nodes = [
@@ -58,7 +59,7 @@ const nodes = [
   { id: id(), name: 'Browserless · consultar', type: 'n8n-nodes-base.httpRequest', typeVersion: 4.2, position: [680, 300],
     parameters: {
       method: 'POST', url: BROWSERLESS, sendBody: true, specifyBody: 'json',
-      jsonBody: '={{ JSON.stringify({ code: ' + JSON.stringify(FN) + ', context: { user: "CC22521092", pass: "Alex17", oficina: $json.oficina, matricula: $json.matricula } }) }}',
+      jsonBody: '={{ JSON.stringify({ code: ' + JSON.stringify(FN) + ', context: { user: $env.SNR_USER, pass: $env.SNR_PASS, oficina: $json.oficina, matricula: $json.matricula } }) }}',
       options: { timeout: 60000 },
     } },
   { id: id(), name: 'Responder', type: 'n8n-nodes-base.respondToWebhook', typeVersion: 1.4, position: [900, 300],

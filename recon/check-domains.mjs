@@ -1,4 +1,5 @@
-const TOKEN = '***REDACTED***';
+import { requiredEnv } from './env.mjs';
+const TOKEN = requiredEnv('HOSTINGER_API_TOKEN');
 const names = ['certitradicion', 'folioreal', 'tradicionexpress', 'cedulapredial', 'ceduladelpredio', 'predia', 'trazo', 'tradito', 'verifika', 'catastrico', 'constata', 'raizlegal', 'certifica', 'avalua', 'aldiapredial'];
 for (const n of names) {
   try {

@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   const u = String(usuario ?? '').trim().toUpperCase();
   const c = String(clave ?? '');
   // El usuario del SNR es la cédula, con o sin el prefijo CC.
-  if (!/^(CC)?\d{5,15}$/.test(u)) return NextResponse.json({ error: 'Usuario inválido (debe ser la cédula, ej. CC22521092)' }, { status: 400 });
+  if (!/^(CC)?\d{5,15}$/.test(u)) return NextResponse.json({ error: 'Usuario inválido (debe ser la cédula, ej. CC1234567890)' }, { status: 400 });
   if (c.length < 3) return NextResponse.json({ error: 'Clave demasiado corta' }, { status: 400 });
 
   const pool = await tabla();

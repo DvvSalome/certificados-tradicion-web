@@ -1,7 +1,8 @@
 // Organiza los workflows de Certitradición en n8n: tag "Certitradición" + nombres con prefijo.
 // (Proyectos es Enterprise/no disponible → usamos tags + naming, que es lo nativo gratis.)
+import { requiredEnv } from './env.mjs';
 const N8N = 'https://n8n.fourgsolutions.com';
-const KEY = '***REDACTED***';
+const KEY = requiredEnv('N8N_API_KEY');
 const h = { 'X-N8N-API-KEY': KEY, 'content-type': 'application/json' };
 
 const WF = [

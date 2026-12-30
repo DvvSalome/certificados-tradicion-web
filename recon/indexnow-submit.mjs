@@ -1,8 +1,9 @@
 // Envía TODAS las URLs del sitemap a IndexNow → notifica al instante a Bing, Yandex, Seznam…
 // (y eso alimenta el índice que usan ChatGPT/Copilot). Ejecutar DESPUÉS de desplegar el archivo
 // de clave en web/public/<KEY>.txt.  Uso:  node recon/indexnow-submit.mjs
+import { requiredEnv } from './env.mjs';
 const HOST = 'certitradicion.com';
-const KEY = '***REDACTED***';
+const KEY = requiredEnv('INDEXNOW_KEY');
 const KEY_LOC = `https://${HOST}/${KEY}.txt`;
 
 // 1) leer el sitemap real (fuente de verdad de las URLs)
