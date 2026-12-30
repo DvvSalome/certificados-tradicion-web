@@ -2,6 +2,9 @@ const inp = $input.first().json.body || $input.first().json;
 const oficina = String(inp.oficina || '');
 const matricula = String(inp.matricula || '').toUpperCase();
 if (!oficina || !matricula) throw new Error('faltan oficina/matricula');
+const snrUser = $env.SNR_USER;
+const snrPass = $env.SNR_PASS;
+if (!snrUser || !snrPass) throw new Error('faltan SNR_USER/SNR_PASS');
 
 // Función para Browserless v2: código CRUDO (Content-Type application/javascript), valores INLINE,
 // solo getElementById (sin selectores CSS ni regex → sin problemas de escape). Método de consulta
@@ -9,8 +12,8 @@ if (!oficina || !matricula) throw new Error('faltan oficina/matricula');
 const FN = `export default async function ({ page }) {
   const oficina = ${JSON.stringify(oficina)};
   const matricula = ${JSON.stringify(matricula)};
-  const user = "CC22521092";
-  const pass = "Alex17";
+  const user = ${JSON.stringify(snrUser)};
+  const pass = ${JSON.stringify(snrPass)};
   const BASE = "https://certificados.supernotariado.gov.co";
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.goto(BASE + "/certificado", { waitUntil: "networkidle2", timeout: 90000 });

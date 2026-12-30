@@ -2,9 +2,10 @@
 // (2) workflow "Errores · Notificar fallos" (Error Trigger global → reusa la alerta).
 // La app dispara la alerta vía N8N_ALERT_URL = https://n8n.fourgsolutions.com/webhook/alert
 import crypto from 'crypto';
+import { requiredEnv } from './env.mjs';
 
 const N8N = 'https://n8n.fourgsolutions.com';
-const KEY = '***REDACTED***';
+const KEY = requiredEnv('N8N_API_KEY');
 const id = () => crypto.randomUUID();
 const api = async (path, body, method = 'POST') => {
   const r = await fetch(`${N8N}/api/v1/${path}`, { method, headers: { 'X-N8N-API-KEY': KEY, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });

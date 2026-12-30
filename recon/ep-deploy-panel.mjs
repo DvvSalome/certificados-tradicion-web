@@ -1,14 +1,16 @@
+import { requiredEnv } from './env.mjs';
+
 // Deploy del panel: agrega las env vars nuevas (sin pisar las existentes) + redespliega el servicio web.
 const BASE = 'http://localhost:3010';
-const EMAIL = process.env.EP_EMAIL, PASS = process.env.EP_PASS;
+const EMAIL = requiredEnv('EP_EMAIL'), PASS = requiredEnv('EP_PASS');
 const P = 'certificados', S = 'web';
 
 const NEW_ENV = {
-  ADMIN_SESSION_SECRET: '***REDACTED***',
-  ADMIN_PASS_CLIENTE: 'alexis2026',
-  ADMIN_PASS_SUPERADMIN: 'fourg2026',
+  ADMIN_SESSION_SECRET: requiredEnv('ADMIN_SESSION_SECRET'),
+  ADMIN_PASS_CLIENTE: requiredEnv('ADMIN_PASS_CLIENTE'),
+  ADMIN_PASS_SUPERADMIN: requiredEnv('ADMIN_PASS_SUPERADMIN'),
   N8N_ALERT_URL: 'https://n8n.fourgsolutions.com/webhook/alert',
-  N8N_WEBHOOK_SECRET: process.env.N8N_WEBHOOK_SECRET,
+  N8N_WEBHOOK_SECRET: requiredEnv('N8N_WEBHOOK_SECRET'),
   SNR_COST_COP: '23000',
   SALDO_ALERT_THRESHOLD_COP: '100000',
 };

@@ -101,7 +101,7 @@ Requiere env `NVIDIA_API_KEY` (nunca logueada, nunca en archivo versionado).
 El SNR bloquea una cuenta si recibe demasiados logins/día. Para resiliencia y más capacidad, el robot soporta
 **varias cuentas** con **fallback reactivo**:
 
-- **Config (1 variable, extensible):** `SNR_ACCOUNTS="CC22521092:clave,CC72237401:clave"`.
+- **Config (1 variable, extensible):** `SNR_ACCOUNTS="CC1234567890:clave,CC0987654321:clave"`.
   Agregar otra cuenta = anexar `,CCxxxx:clave`. Compatible: si no está, usa `SNR_USER`/`SNR_PASS` (1 cuenta).
 - **Fallback reactivo:** `pickAccount()` devuelve la primera cuenta **usable** (sin cooldown y con saldo).
   Si la cuenta activa se **bloquea** (login con código `ACCOUNT_BLOCKED`) o se queda **sin saldo**, se marca y

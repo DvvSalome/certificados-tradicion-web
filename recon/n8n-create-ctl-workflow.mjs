@@ -1,8 +1,9 @@
 // Crea el workflow "CTL · Generar y Entregar" en n8n.fourgsolutions.com vía Public API.
 import crypto from 'crypto';
+import { requiredEnv } from './env.mjs';
 
 const N8N = 'https://n8n.fourgsolutions.com';
-const KEY = '***REDACTED***';
+const KEY = requiredEnv('N8N_API_KEY');
 
 const id = () => crypto.randomUUID();
 
